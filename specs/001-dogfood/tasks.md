@@ -114,9 +114,9 @@
 
 **Purpose**: 契约文档一致性、JSDoc 固化与 quickstart 全链路验证（只读核查，不修改 `docs/`）。
 
-- [ ] T011 [P] 只读核对事实源一致性：`grep -n "FR-004" docs/requirements.md` 与 `grep -n "slugify" docs/architecture.md`，确认 FR-004 与数据流已记录；**本节点禁止修改 `docs/`**，发现不一致只记录到返回摘要与 `/workspace/output/evidence/tasks-doc-check.txt`，不擅自回写
-- [ ] T012 [P] 按 `data-model.md` V1–V6 逐条核对 `src/index.js` 的 JSDoc 与实现（空值/类型/Unicode/归一/非回归），确认 FR-004f；命令 `grep -n "slugify" src/index.js` 与人工比对结果存 `/workspace/output/evidence/tasks-jsdoc-check.txt`；发现不符回到 T004/T007，不在本任务直接改代码
-- [ ] T013 按 `quickstart.md` §2–§6 依次执行构建、测试、固定基线 11 项、7 类类型契约、导出集合/幂等/非回归命令，保存原始 stdout/stderr 与退出码到 `/workspace/output/evidence/quickstart-build.out`、`quickstart-test.out`、`quickstart-baseline.out`、`quickstart-types.out`、`quickstart-exports.out`；期望 11/11、7/7、exports=`add,greet,slugify`、全部退出码 0，任一失败按阻塞处理
+- [x] T011 [P] 只读核对事实源一致性：`grep -n "FR-004" docs/requirements.md` 与 `grep -n "slugify" docs/architecture.md`，确认 FR-004 与数据流已记录；**本节点禁止修改 `docs/`**，发现不一致只记录到返回摘要与 `/workspace/output/evidence/tasks-doc-check.txt`，不擅自回写
+- [x] T012 [P] 按 `data-model.md` V1–V6 逐条核对 `src/index.js` 的 JSDoc 与实现（空值/类型/Unicode/归一/非回归），确认 FR-004f；命令 `grep -n "slugify" src/index.js` 与人工比对结果存 `/workspace/output/evidence/tasks-jsdoc-check.txt`；发现不符回到 T004/T007，不在本任务直接改代码
+- [x] T013 按 `quickstart.md` §2–§6 依次执行构建、测试、固定基线 11 项、7 类类型契约、导出集合/幂等/非回归命令，保存原始 stdout/stderr 与退出码到 `/workspace/output/evidence/quickstart-build.out`、`quickstart-test.out`、`quickstart-baseline.out`、`quickstart-types.out`、`quickstart-exports.out`；期望 11/11、7/7、exports=`add,greet,slugify`、全部退出码 0，任一失败按阻塞处理
 
 **Checkpoint**: 全部 FR/SC 均有可复现命令证据，可进入 `/speckit-analyze`（G3）。
 
