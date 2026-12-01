@@ -46,3 +46,17 @@ test('slugify returns empty string for symbol-only, blank, and non-ASCII input',
   assert.equal(slugify('Héllo 世界'), 'h-llo');
   assert.equal(slugify('中文'), '');
 });
+
+test('slugify returns empty string for null, undefined, and empty string', () => {
+  assert.equal(slugify(null), '');
+  assert.equal(slugify(undefined), '');
+  assert.equal(slugify(''), '');
+});
+
+test('slugify rejects non-string input with the fixed TypeError', () => {
+  const expected = { name: 'TypeError', message: 'slugify() expects a string' };
+  for (const bad of [123, true, {}, [], Symbol('x'), 10n, () => {}]) {
+    assert.throws(() => slugify(bad), expected);
+  }
+  assert.throws(() => slugify(123), TypeError);
+});

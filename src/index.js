@@ -41,10 +41,23 @@ function add(a, b) {
  * 中文、`é`、emoji、全角字符等非 `[a-z0-9]` 字符一律视为分隔符。
  * 因此 `'Héllo 世界'` → `'h-llo'`、`'中文'` → `''`，这是预期行为而非缺陷。
  *
- * @param {string} text 待转换文本。
+ * 空值与类型契约（FR-004b）：`null`/`undefined`/空串返回 `''`；
+ * 其余任何非字符串输入（number/boolean/object/array/symbol/bigint/function）
+ * 一律抛出 `TypeError('slugify() expects a string')`，不做隐式 `String()` 强转。
+ * 判定使用 `== null` 与 `typeof`，不使用真值判断，故 `0`/`false` 抛错而 `''` 合法。
+ *
+ * @param {string|null|undefined} text 待转换文本；省略等价于 `undefined`。
  * @returns {string} 仅含小写字母/数字与单连字符的 slug；无有效字符时为 `''`。
+ * @throws {TypeError} 输入非空值且 `typeof text !== 'string'`，消息固定为
+ *   `slugify() expects a string`。
  */
 function slugify(text) {
+  if (text == null) {
+    return '';
+  }
+  if (typeof text !== 'string') {
+    throw new TypeError('slugify() expects a string');
+  }
   return text
     .toLowerCase()
     .trim()

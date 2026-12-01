@@ -79,12 +79,12 @@
 
 > **NOTE: 先写测试并确认其失败（红），再进入实现。**
 
-- [ ] T006 [US2] 在 `test/index.test.js` 追加 US2 用例：`null`/`undefined`/`''` → `''`；`123`、`true`、`{}`、`[]`、`Symbol('x')`、`10n`、`() => {}` 均 `assert.throws(fn, { name: 'TypeError', message: 'slugify() expects a string' })`；覆盖 `data-model.md` `SlugifyError.name` 与 `SlugifyError.message` 的固定值；既有用例不动；运行 `npm test` 确认 US2 新增用例失败（红），输出存 `/workspace/output/evidence/us2-tests-red.out`
+- [x] T006 [US2] 在 `test/index.test.js` 追加 US2 用例：`null`/`undefined`/`''` → `''`；`123`、`true`、`{}`、`[]`、`Symbol('x')`、`10n`、`() => {}` 均 `assert.throws(fn, { name: 'TypeError', message: 'slugify() expects a string' })`；覆盖 `data-model.md` `SlugifyError.name` 与 `SlugifyError.message` 的固定值；既有用例不动；运行 `npm test` 确认 US2 新增用例失败（红），输出存 `/workspace/output/evidence/us2-tests-red.out`
 
 ### Implementation for User Story 2
 
-- [ ] T007 [US2] 在 `src/index.js` 的 `slugify` 入口增加类型分派守卫，严格按 `data-model.md` `InputText.value` 值域分类顺序：`text == null` → 返回 `''`；`typeof text !== 'string'` → 抛 `TypeError('slugify() expects a string')`（消息逐字，满足 `data-model.md` `SlugifyError.name`/`SlugifyError.message`）；不得使用真值判断（`0`/`false` 必须抛错，`''` 必须走字符串路径）；同步补全 JSDoc 的空值与类型说明（FR-004b/FR-004f）
-- [ ] T008 [US2] 运行 `npm test`，确认 T006 用例转绿且 US1/既有用例不回归；输出与计数存 `/workspace/output/evidence/us2-tests-green.out`；另以 `node -e` 抽查 `slugify(0)`、`slugify(false)` 抛 `TypeError`，输出存 `/workspace/output/evidence/us2-falsy-probe.out`
+- [x] T007 [US2] 在 `src/index.js` 的 `slugify` 入口增加类型分派守卫，严格按 `data-model.md` `InputText.value` 值域分类顺序：`text == null` → 返回 `''`；`typeof text !== 'string'` → 抛 `TypeError('slugify() expects a string')`（消息逐字，满足 `data-model.md` `SlugifyError.name`/`SlugifyError.message`）；不得使用真值判断（`0`/`false` 必须抛错，`''` 必须走字符串路径）；同步补全 JSDoc 的空值与类型说明（FR-004b/FR-004f）
+- [x] T008 [US2] 运行 `npm test`，确认 T006 用例转绿且 US1/既有用例不回归；输出与计数存 `/workspace/output/evidence/us2-tests-green.out`；另以 `node -e` 抽查 `slugify(0)`、`slugify(false)` 抛 `TypeError`，输出存 `/workspace/output/evidence/us2-falsy-probe.out`
 
 **Checkpoint**: US1 + US2 契约完整：3 类空值返回 `''`、7 类非字符串抛指定 `TypeError`，固定基线仍全部成立。
 
