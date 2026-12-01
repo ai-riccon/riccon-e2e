@@ -100,11 +100,11 @@
 
 > **NOTE: 先写断言并运行，确认导出集合/幂等断言在缺失时能失败（红）；本故事用例只追加，不改既有用例。**
 
-- [ ] T009 [US3] 在 `test/index.test.js` 追加 US3 用例：导出集合断言（`Object.keys` 排序后等于 `add,greet,slugify`）、`greet`/`add` 既有行为断言（`Hello, riccon!`、空白回退 `Hello, world!`、`add(2,3)===5`、非有限数抛 `TypeError`）、幂等断言（`slugify(slugify('Hello, World!')) === 'hello-world'`）；运行 `npm test` 存 `/workspace/output/evidence/us3-tests.out`
+- [x] T009 [US3] 在 `test/index.test.js` 追加 US3 用例：导出集合断言（`Object.keys` 排序后等于 `add,greet,slugify`）、`greet`/`add` 既有行为断言（`Hello, riccon!`、空白回退 `Hello, world!`、`add(2,3)===5`、非有限数抛 `TypeError`）、幂等断言（`slugify(slugify('Hello, World!')) === 'hello-world'`）；运行 `npm test` 存 `/workspace/output/evidence/us3-tests.out`
 
 ### Implementation for User Story 3
 
-- [ ] T010 [US3] 执行非回归核验：`git diff -- test/index.test.js` 与基线 sha256/用例清单比对，确认既有 4 用例逐字未改、改动仅为追加；运行 `npm run build && npm test` 记录 `# pass`/`# tests`；将 diff、导出集合输出、通过数存 `/workspace/output/evidence/us3-nonregression.out` 与 `us3-test-diff.patch`；若既有用例被改动则判定失败并回退
+- [x] T010 [US3] 执行非回归核验：`git diff -- test/index.test.js` 与基线 sha256/用例清单比对，确认既有 4 用例逐字未改、改动仅为追加；运行 `npm run build && npm test` 记录 `# pass`/`# tests`；将 diff、导出集合输出、通过数存 `/workspace/output/evidence/us3-nonregression.out` 与 `us3-test-diff.patch`；若既有用例被改动则判定失败并回退
 
 **Checkpoint**: 三个故事均独立可验证；导出集合与既有行为零回归有 diff 与命令证据。
 

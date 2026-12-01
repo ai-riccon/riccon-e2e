@@ -60,3 +60,20 @@ test('slugify rejects non-string input with the fixed TypeError', () => {
   }
   assert.throws(() => slugify(123), TypeError);
 });
+
+test('module exports exactly add, greet, and slugify', () => {
+  assert.deepEqual(Object.keys(require('../src/index.js')).sort(), ['add', 'greet', 'slugify']);
+});
+
+test('greet and add keep their existing behavior', () => {
+  assert.equal(greet('riccon'), 'Hello, riccon!');
+  assert.equal(greet('   '), 'Hello, world!');
+  assert.equal(add(2, 3), 5);
+  assert.throws(() => add('2', 3), TypeError);
+  assert.throws(() => add(2, NaN), TypeError);
+});
+
+test('slugify is idempotent on its own output', () => {
+  assert.equal(slugify(slugify('Hello, World!')), 'hello-world');
+  assert.equal(slugify('already-a-slug'), 'already-a-slug');
+});
